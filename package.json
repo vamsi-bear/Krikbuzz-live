@@ -1,0 +1,26 @@
+{
+  "name": "krikbuzz-live",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "npm run dev -w @krikbuzz/server",
+    "dev:web": "npm run dev -w @krikbuzz/web",
+    "build": "npm run build:web && npm run build:server",
+    "build:web": "npm run build -w @krikbuzz/web",
+    "build:server": "npm run build -w @krikbuzz/server",
+    "start": "npm run start -w @krikbuzz/server",
+    "typecheck": "npm run typecheck -w @krikbuzz/server && npm run typecheck -w @krikbuzz/web",
+    "lint": "echo \"lint wired in Phase 8\"",
+    "test": "echo \"unit tests arrive in Phase 8\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
